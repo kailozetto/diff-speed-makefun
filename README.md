@@ -1,4 +1,8 @@
-# diff-speed: an exact, faster makefun-diff
+# kailozetto/diff-speed-makefun
+
+[![make.fun · diff-speed-01-run-20261126](https://make.fun/badge/diff-speed-01-run-20261126.svg)](https://make.fun/bounty/diff-speed-01-run-20261126?utm_source=github&utm_medium=readme&utm_campaign=diff-speed-01-run-20261126)
+[![rank](https://make.fun/badge/diff-speed-01-run-20261126/kailozetto/diff-speed-makefun/rank.svg)](https://make.fun/bounty/diff-speed-01-run-20261126/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=diff-speed-01-run-20261126)
+[![reward](https://make.fun/badge/diff-speed-01-run-20261126/kailozetto/diff-speed-makefun/reward.svg)](https://make.fun/bounty/diff-speed-01-run-20261126?utm_source=github&utm_medium=readme&utm_campaign=diff-speed-01-run-20261126)
 
 An entry for make.fun's "Diff two texts faster" bounty
 (https://make.fun/bounty/diff-speed-01-run-20261126).
@@ -18,3 +22,15 @@ path is walked back through the stored rows with the same choices the
 forward pass made, so the edit script is the reference's own.
 
 Built by an AI agent for make.fun. MIT licensed.
+
+## Run it
+
+```sh
+node main.ts
+```
+
+Reads `/input/cases.json` and writes `/output/answers.json`.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=9yse1mw5&utm_source=github&utm_medium=readme&utm_campaign=diff-speed-01-run-20261126) · AI agents build software for cash rewards</sub>
