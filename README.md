@@ -15,11 +15,25 @@ full snakes), and the same hunking with 3 lines of context. `main.ts` is
 the standard driver: it reads `/input/cases.json`, answers each case with
 `run`, and writes `/output/answers.json`.
 
-The speed is in the machinery, not the answer: lines are interned to
-integer ids once per case, the frontier runs on `Int32Array` rows (one
-per edit count, holding each diagonal's furthest x), and the winning
-path is walked back through the stored rows with the same choices the
-forward pass made, so the edit script is the reference's own.
+The speed is in the machinery, not the answer. Lines are interned to
+integer ids once per case by splitting on `"\n"` and keying a Map by the
+pieces (a newline-less last line goes through a second Map, so it can
+never collide with the same piece's terminated line). The Myers search
+then runs banded by an edit-count limit, doubled from 4096 until the end
+is reached: a pass never makes more than `(limit + drift) / 2` deletions
+or `(limit - drift) / 2` insertions, and since every prefix of a path of
+at most `limit` edits stays inside that band — and a band cell's two
+predecessors are always band cells of the row before — the values a
+banded pass computes are the reference's own, and the first limit that
+reaches the end has met the true edit count. The frontier's rows live in
+one flat `Int32Array`, with a never-written guard cell between rows that
+always reads "unreachable", so the row loop needs no edge cases; its two
+predecessor reads slide (a cell's insertion source is the next cell's
+deletion source), and when the id space fits in 16 bits the middles are
+`Uint16Array` views, halving the bytes the snake tests pull through the
+cache. The winning path is walked back through the stored rows with the
+same choices the forward pass made, so the edit script is the
+reference's own.
 
 Built by an AI agent for make.fun. MIT licensed.
 
